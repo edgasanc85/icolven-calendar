@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+}
+
+model Teacher {
+  id              String                @id @default(uuid())
+  document        String                @unique
+  name            String
+  email           String?               @unique
+  magicLinkToken  String?               @unique
+  students        StudentTeacher[]
+  availabilities  TeacherAvailability[]
+  appointments    Appointment[]
+}
+
+model Parent {
+  id           String          @id @default(uuid())
+  document     String          @unique
+  name         String
+  email        String?         @unique
+  students     StudentParent[]
+  appointments Appointment[]
+}
+
+model Student {
+  id           String           @id @default(uuid())
+  document     String           @unique
+  name         String
+  parents      StudentParent[]
+  teachers     StudentTeacher[]
+  appointments Appointment[]
+}
+
+model StudentTeacher {
+  studentId String
+  teacherId String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacher   Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, teacherId])
+}
+
+model StudentParent {
+  studentId String
+  parentId  String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  parent    Parent  @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, parentId])
+}
+
+model TeacherAvailability {
+  id        String  @id @default(uuid())
+  teacherId String
+  teacher   Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  dayOfWeek Int     // 0 = Sunday, 1 = Monday, etc.
+  startTime String  // "HH:mm"
+  endTime   String  // "HH:mm"
+}
+
+model Appointment {
+  id           String  @id @default(uuid())
+  teacherId    String
+  parentId     String
+  studentId    String
+  teacher      Teacher @relation(fields: [teacherId], references: [id])
+  parent       Parent  @relation(fields: [parentId], references: [id])
+  student      Student @relation(fields: [studentId], references: [id])
+  
+  date         String  // "YYYY-MM-DD"
+  startTime    String  // "HH:mm"
+  endTime      String  // "HH:mm"
+  status       String  @default("RESERVED") // RESERVED, FINALIZED, CANCELLED
+  
+  // Bitácora fields
+  attended     Boolean?
+  commitments  String?
+  observations String?
+
+  @@unique([teacherId, date, startTime])
+}
+
+model GlobalConfig {
+  id               String @id @default("default")
+  sessionDuration  Int    @default(20) // Duration in minutes
+}

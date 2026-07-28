@@ -1,0 +1,16 @@
+tipo,documento,nombre,email,doc_relacion
+DOCENTE,T-101,Prof. Carlos (Matemáticas),carlos@colegio.edu.co,
+DOCENTE,T-102,Prof. Maria (Ciencias),maria@colegio.edu.co,
+DOCENTE,T-103,Prof. Jorge (Deportes),jorge@colegio.edu.co,
+ACUDIENTE,P-201,Ana Gómez,ana@gmail.com,
+ACUDIENTE,P-202,Luis Torres,luis@gmail.com,
+ACUDIENTE,P-203,Marta Ruiz,marta@gmail.com,
+ESTUDIANTE,S-301,Diego Gómez,,P-201
+ESTUDIANTE,S-301,Diego Gómez,,T-101
+ESTUDIANTE,S-301,Diego Gómez,,T-102
+ESTUDIANTE,S-302,Sofia Torres,,P-202
+ESTUDIANTE,S-302,Sofia Torres,,T-102
+ESTUDIANTE,S-302,Sofia Torres,,T-103
+ESTUDIANTE,S-303,Lucia Ruiz,,P-203
+ESTUDIANTE,S-303,Lucia Ruiz,,T-101
+ESTUDIANTE,S-303,Lucia Ruiz,,T-103
